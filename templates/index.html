@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-based Spam Packet Detection</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            flex: 1;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        button {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 20px auto;
+        }
+        button:hover {
+            background: linear-gradient(45deg, #2980b9, #21618c);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        h2 {
+            color: #34495e;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            white-space: pre;
+            background: #f8f9fa;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 5px solid #3498db;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .spam {
+            border-left-color: #e74c3c;
+            background: #ffeaea;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.1);
+            color: #666;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AI-based Spam Packet Detection</h1>
+        <button onclick="startCapture()">Start Packet Capture</button>
+        <h2>Detections:</h2>
+        <ul id="detections">
+            {% for detection in detections %}
+            <li class="{% if 'Spam' in detection %}spam{% endif %}">{{ detection }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    <footer>
+        <p>&copy; 2026 AI Spam Packet Detection System</p>
+    </footer>
+    <script>
+        function startCapture() {
+            fetch('/start_capture');
+        }
+
+        function updateDetections() {
+            fetch('/get_detections')
+                .then(response => response.json())
+                .then(data => {
+                    const ul = document.getElementById('detections');
+                    ul.innerHTML = '';
+                    data.forEach(detection => {
+                        const li = document.createElement('li');
+                        li.textContent = detection;
+                        if (detection.includes('Spam')) {
+                            li.classList.add('spam');
+                        }
+                        ul.appendChild(li);
+                    });
+                });
+        }
+
+        // Update every second
+        setInterval(updateDetections, 1000);
+
+        // Initial load
+        updateDetections();
+    </script>
+</body>
+</html>
